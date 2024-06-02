@@ -1,10 +1,8 @@
 plugins {
-	id 'fabric-loom' version '1.2-SNAPSHOT'
+	id 'fabric-loom' version '1.6-SNAPSHOT'
 	id 'maven-publish'
 }
 
-sourceCompatibility = JavaVersion.VERSION_17
-targetCompatibility = JavaVersion.VERSION_17
 
 archivesBaseName = project.archives_base_name
 version = project.mod_version
@@ -16,6 +14,7 @@ loom {
 }
 
 repositories {
+	mavenLocal()
 	maven { url 'https://maven.fabricmc.net' }
 	maven { url 'https://maven.kyrptonaught.dev' }
 	maven { url "https://maven.terraformersmc.com/releases" }
@@ -27,18 +26,21 @@ dependencies {
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-	modImplementation include("net.kyrptonaught:kyrptconfig:1.5.4-1.20") { exclude group: "net.fabricmc.fabric-api" }
+	modImplementation include("net.kyrptonaught:kyrptconfig:1.6.0-1.20.6") { exclude group: "net.fabricmc.fabric-api" }
 
 	//update modmenu when kyrptconfig is pulling old version
-	modImplementation ("com.terraformersmc:modmenu:7.0.1") { exclude group: "net.fabricmc.fabric-api" }
+	modImplementation("com.terraformersmc:modmenu:10.0.0-beta.1") { exclude group: "net.fabricmc.fabric-api" }
 
-	//shulkerutils
-	modImplementation 'net.kyrptonaught:shulkerutils:1.0.4-1.19'
-	include 'net.kyrptonaught:shulkerutils:1.0.4-1.19'
+//	//shulkerutils
+//	modImplementation 'net.kyrptonaught:shulkerutils:1.0.4-1.19'
+//	include 'net.kyrptonaught:shulkerutils:1.0.4-1.19'
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 17
+	it.options.release = 21
+
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
 }
 
 java {

@@ -1,11 +1,13 @@
 {
   "schemaVersion": 1,
   "id": "quickshulker",
-  "version": "1.4.0-1.20",
+  "version": "1.4.2-1.20.6",
   "name": "Quick Shulker",
   "description": "Quickly open Shulker boxes and more",
   "authors": [
-    "kyrptonaught"
+    "kyrptonaught",
+    "Grayer0113",
+    "Hao_cen"
   ],
   "contact": {
     "homepage": "https://www.curseforge.com/minecraft/mc-mods/quick-shulker",
@@ -18,6 +20,10 @@
     {
       "config": "net.kyrptonaught.quickshulker.json",
       "environment": "*"
+    },
+    {
+      "config": "net.kyrptonaught.shulkerutils.mixins.json",
+      "environment": "client"
     }
   ],
   "entrypoints": {
@@ -37,7 +43,7 @@
   "depends": {
     "fabricloader": ">=0.12.5",
     "fabric": "*",
-    "java": ">=17"
+    "java": ">=21"
   },
   "accessWidener": "quickshulker.accesswidener"
 }

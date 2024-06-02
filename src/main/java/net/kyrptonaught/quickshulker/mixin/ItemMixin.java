@@ -46,7 +46,7 @@ public abstract class ItemMixin {
             if (!player.getWorld().isClient) {
                 BundleHelper.unbundleStackIntoSlot(player, hostStack, slot, cir);
             } else if (slot.inventory instanceof PlayerInventory && ClientUtil.isCreativeScreen(player)) { //stupid creative menu shiz
-                QuickBundlePacket.Unbundle.sendPacket(ClientUtil.getPlayerInvSlot(player.currentScreenHandler, slot), hostStack);
+                QuickBundlePacket.UnBundlePacket.sendPacket(ClientUtil.getPlayerInvSlot(player.currentScreenHandler, slot), hostStack);
                 BundleHelper.unbundleStackIntoSlot(player, hostStack, slot, cir);
             }
         }
